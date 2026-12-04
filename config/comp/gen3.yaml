@@ -127,10 +127,12 @@ script:
   - id: cleaning_stopped
     then: 
       - lambda: !lambda |-
-          uint64_t now_ts = id(nbs_time).now().timestamp;
+          auto now = id(nbs_time).now();
+          if (!now.is_valid()) return;  // clock not synced yet: no reliable duration
+          uint64_t now_ts = now.timestamp;
           uint64_t start_ts = id(g_last_cleaning_start_time);
 
-          if (start_ts > 0) {
+          if (start_ts > 0 && now_ts >= start_ts) {
               uint32_t duration_min = (now_ts - start_ts) / 60;
               id(g_last_cleaning_duration) = duration_min;
               id(last_cleaning_duration).publish_state(duration_min);
@@ -418,13 +420,13 @@ uart:
                   // Cleaning started
                   if (!old_spot && new_spot) {
                       // Mark start time
-                      id(g_last_cleaning_start_time) = id(nbs_time).now().timestamp;
+                      id(g_last_cleaning_start_time) = id(nbs_time).now().is_valid() ? id(nbs_time).now().timestamp : 0;
                       id(g_last_cleaning_type) = 1;  // SPOT = 1
 
                       id(last_cleaning_time).publish_state(id(nbs_time).now().strftime("%Y-%m-%d %H:%M:%S"));
                       id(last_cleaning_type).publish_state("SPOT");
                   } else if (!old_house && new_house) {
-                      id(g_last_cleaning_start_time) = id(nbs_time).now().timestamp;
+                      id(g_last_cleaning_start_time) = id(nbs_time).now().is_valid() ? id(nbs_time).now().timestamp : 0;
                       id(g_last_cleaning_type) = 0;  // HOUSE = 0
 
                       id(last_cleaning_time).publish_state(id(nbs_time).now().strftime("%Y-%m-%d %H:%M:%S"));
@@ -558,7 +560,8 @@ text:
     set_action:
       lambda: !lambda |-
         int i = 0;
-        char *p = strtok((char *)x.c_str(), ",");
+        std::string buf_in = x;  // strtok writes into its input: never use x.c_str()
+        char *p = strtok(&buf_in[0], ",");
 
         while (p && i < 8) {
           int v = atoi(p);
