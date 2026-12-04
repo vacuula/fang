@@ -202,6 +202,9 @@ interval:
   - interval: ${infointerval}
     then:
       - uart.write: "GetErr \n"
+      # Without a gap the robot often drops the start of the next command while cleaning
+      # ("Unknown Cmd: 'tState'", replies echoed as "etState"). The GetErr reply takes ~100 ms.
+      - delay: 200ms
       - uart.write: "GetState \n"
   - interval: ${chargerinterval}
     then: 
