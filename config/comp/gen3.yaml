@@ -503,6 +503,16 @@ uart:
 time:
   - platform: ${time_platform}
     id: nbs_time
+    on_time_sync:
+      then:
+        # At boot, "Last cleaning time" is rendered before the clock knows its timezone.
+        # On ESPHome 2026.9.0+ Home Assistant applies the timezone right AFTER this
+        # trigger fires, so wait briefly, then render the stored timestamp again.
+        - delay: 2s
+        - lambda: !lambda |-
+            if (id(g_last_cleaning_start_time) == 0) return;
+            ESPTime t = ESPTime::from_epoch_local(id(g_last_cleaning_start_time));
+            id(last_cleaning_time).publish_state(t.strftime("%Y-%m-%d %H:%M:%S"));
     on_time:
       - minutes: /10
         seconds: 0
