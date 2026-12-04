@@ -382,11 +382,13 @@ uart:
             }
           }
           else if (command == "TestMode") {
+            if (lines.size() < 2) return;  // truncated reply: lines[1] would read past the end
             if (lines[1].find(": On") != std::string::npos) id(testMode).publish_state(true);
             else if (lines[1].find(": Off") != std::string::npos) id(testMode).publish_state(false);
           } 
           
           else if (command == "GetState") {
+              if (lines.size() < 2) return;  // truncated reply: lines[1] would read past the end
               std::string &states_line = lines[1];  // "Current UI State is: ...\nCurrent Robot State is: ...\n\x1A"
 
               size_t sep = states_line.find('\n');
