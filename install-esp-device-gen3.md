@@ -19,7 +19,7 @@ Cut and strip the wires, solder the DuPont cables to the JST-XH cables, if you d
 
 ### About the JST-XH connector
 
-Make sure the connector plugs in as far back as possible, this is easier for the internall install since you see everything a lot better. Use the following images as a referance on how far it should be plugged in!
+Make sure the connector plugs in as far back as possible, this is easier for the internal install since you see everything a lot better. Use the following images as a reference on how far it should be plugged in!
 
 When you plug it in it might feel like it stops after a little while, but the top part catches the connector, keep pushing | It should be pushed this far back, make sure to be careful, you don't want to break anything!
 :-------------------------:|:-------------------------:
@@ -155,7 +155,7 @@ How do you want to continue?
     1. Make sure how you want the ESP device to fit
     2. Connect the JST-XH connector the the debug port and route the cable to the place the ESP device will go, make it as flat as possible, if you can route it behind the plastic - see the section above about the JST-XH connector!
     3. Solder the cables to the ESP device
-    4. Secure the ESP device in its place and make the cable as flush as possbile, secure it with tape or hot glue
+    4. Secure the ESP device in its place and make the cable as flush as possible, secure it with tape or hot glue
 
 If using the JST-XH or self made cable, try to route it like this | ANTALIFE's custom pcba cable
 :-------------------------:|:-------------------------:
@@ -171,7 +171,7 @@ If using the JST-XH or self made cable, try to route it like this | ANTALIFE's c
 ### Externally
 8. Drill a hole in the bumper
 
-Bumber front | Bumber back
+Bumper front | Bumper back
 :-------------------------:|:-------------------------:
 ![bumper-front](./pics/d3/bumper-front.jpg) | ![bumper-back](./pics/d3/bumper-back.jpg)
 

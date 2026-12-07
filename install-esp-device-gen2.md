@@ -22,7 +22,7 @@ There is no full step by step guide for the gen2 robots, just general informatio
 
 6. Install the ESP device inside of the robot where there is space, make sure to cover the ESP device in electrical or kaptop tape to avoid any shorts. 
 
-7. Put the robot back togehter, keep the cables in mind and make the hole larger if nedded. 
+7. Put the robot back together, keep the cables in mind and make the hole larger if needed. 
 ![](pics/installs/gen2/closed-up.jpg)
 
-8. Once all is back togheter, put the battery back in and turn it on!
+8. Once all is back together, put the battery back in and turn it on!
