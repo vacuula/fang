@@ -3,7 +3,7 @@ Some of the features of the robot is detailed here. The pictures here show the w
 
 ## Buttons and last cleaning
 ![](./pics/esphome/webserver/buttons-last-cleaning.png)
-- Use the different buttons for controlling the robot, some robots may not have all functions availible. 
+- Use the different buttons for controlling the robot, some robots may not have all functions available. 
 - `gen2` does not have last cleaning data
 
 ## Basic data and spot clean

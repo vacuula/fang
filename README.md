@@ -42,7 +42,7 @@ _Control your Neato vacuum locally with the fang of vacuula_
 
 
 
-Repair your Neato Robot Vacuum to be controlled locally after the shutdown of the Neato servers. The scope of this project is to give your robot at least the same functionallity as when you bought it, however the project is in a development state. The `main` branch only gets updates on releases, check out the `next` branch for the latest updates!
+Repair your Neato Robot Vacuum to be controlled locally after the shutdown of the Neato servers. The scope of this project is to give your robot at least the same functionality as when you bought it, however the project is in a development state. The `main` branch only gets updates on releases, check out the `next` branch for the latest updates!
 
 Since there is a couple of robots from Neato and they have different firmware versions, they will need different configurations. I have decided they will be grouped based on their "generation".
 
@@ -96,7 +96,7 @@ Since there is a couple of robots from Neato and they have different firmware ve
 
 Please refer to the [status.md](./status.md) for project status, roadmap and version meanings!
   
-The ability to create, view and edit floormaps so the robot can get the same functionallity with no-go lines and zones is in the making.
+The ability to create, view and edit floormaps so the robot can get the same functionality with no-go lines and zones is in the making.
 
 The reason this works on all Neato robots is because they all have the command interface, even the robots that originally don't have any WiFi, will still work, since it is no longer WiFi robot that is connecting to the WiFi, it is the ESP device. This also removes any limitations the robots WiFi may have had.
 
@@ -104,7 +104,7 @@ The reason this works on all Neato robots is because they all have the command i
 - We are currently looking into the best way to connect to these, please join the [Discord](https://discord.gg/PAgwhWvyD8) where we are currently talking about the best way to do it and the experimentation going on!
 
 **`gen4` robots**
-- These robots use a compleatly different board, chip and firmware, and we cannot interface with these directly. However one idea to get the start/stop feature back is to wire an esp32 to the button itself, join the [Discord](https://discord.gg/PAgwhWvyD8) or open an discussion here so we can discuss! 
+- These robots use a completely different board, chip and firmware, and we cannot interface with these directly. However one idea to get the start/stop feature back is to wire an esp32 to the button itself, join the [Discord](https://discord.gg/PAgwhWvyD8) or open an discussion here so we can discuss! 
 
 # Getting started!
 
@@ -112,7 +112,7 @@ For this repair you will need some tools to connect an ESP device, if you alread
 
 First of all we need to get the version of your robot, do this with the [Vacuula Tools](https://tools.vacuula.phma.dev/#/robot)
 
-Since we are parsing the data from the serial interface we need to be on the same verion of the robot firmware, this is what has been confirmed working:
+Since we are parsing the data from the serial interface we need to be on the same version of the robot firmware, this is what has been confirmed working:
 | `gen2`  | `gen3` |
 |---|---|
 | `2.2.0` or `2.2.1` | `4.5.3` or `4.6.0` (note, many `4.X.X` versions will work) |
