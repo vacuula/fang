@@ -19,6 +19,8 @@ There is no full step by step guide for the gen2 robots, just general informatio
 ![](pics/installs/gen2/soldered-2.jpg)
 
 5. Connect to the ESP device and TEST your configuration, make sure that it works!
+   - If the web page keeps showing "Starting..." and no robot data, swap TX and RX. On a 905-0249 the pad marked TX in the pinout had to go to the ESP's TX pin.
+   - Seeed XIAO ESP32S3: use `boards/xiao-esp32s3.yaml` (TX = D1, RX = D0, 3V3, GND).
 
 6. Install the ESP device inside of the robot where there is space, make sure to cover the ESP device in electrical or kaptop tape to avoid any shorts. 
 

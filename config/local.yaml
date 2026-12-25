@@ -31,6 +31,7 @@ packages:
   # - !include boards/esp32c3.yaml
   # - !include boards/esp32s3.yaml
   # - !include boards/esp32s2.yaml
+  # - !include boards/xiao-esp32s3.yaml
 
   - !include comp/ha.yaml             # Remember to set wifi credentials and ha_encryption_key in the substitutions if you are using this
   # - !include comp/no-ha.yaml
