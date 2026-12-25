@@ -1,0 +1,11 @@
+# Seeed XIAO ESP32S3 (8 MB flash). GPIO16/17 are not broken out,
+# so UART uses D1 = GPIO2 (TX) and D0 = GPIO1 (RX).
+esp32:
+  variant: ESP32S3
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+
+substitutions:
+  uart_tx: "2"
+  uart_rx: "1"
